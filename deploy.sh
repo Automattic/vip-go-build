@@ -96,7 +96,7 @@ git init "${BUILD_DIR}"
 cd "${BUILD_DIR}"
 
 if [ -n "${GITHUB_AUTH_TOKEN}" ]; then
-	git config --local http.https://github.com/.extraheader "Authorization: basic ${GITHUB_AUTH_TOKEN}"
+	git config --local "http.${GITHUB_SERVER_URL:-https://github.com}/.extraheader" "Authorization: basic ${GITHUB_AUTH_TOKEN}"
 fi
 
 git remote add origin "${REPO_SSH_URL}"
